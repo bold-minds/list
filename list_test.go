@@ -1172,22 +1172,22 @@ func TestDropL(t *testing.T) {
 		t.Errorf("DropL(0) = %v, want full copy %v", got, s)
 	}
 	// n < 0 treated same as 0.
-	if got := list.DropL(s, -3); !reflect.DeepEqual(got, s) {
+	if got = list.DropL(s, -3); !reflect.DeepEqual(got, s) {
 		t.Errorf("DropL(-3) = %v, want full copy", got)
 	}
 	// n >= len returns empty, not nil.
-	if got := list.DropL(s, 5); !reflect.DeepEqual(got, []int{}) {
+	if got = list.DropL(s, 5); !reflect.DeepEqual(got, []int{}) {
 		t.Errorf("DropL(len) = %v, want []", got)
 	}
-	if got := list.DropL(s, 100); !reflect.DeepEqual(got, []int{}) {
+	if got = list.DropL(s, 100); !reflect.DeepEqual(got, []int{}) {
 		t.Errorf("DropL(beyond len) = %v, want []", got)
 	}
 	// Nil input.
-	if got := list.DropL[int](nil, 2); !reflect.DeepEqual(got, []int{}) {
+	if got = list.DropL[int](nil, 2); !reflect.DeepEqual(got, []int{}) {
 		t.Errorf("DropL(nil, 2) = %v, want []", got)
 	}
 	// Empty input.
-	if got := list.DropL([]int{}, 2); !reflect.DeepEqual(got, []int{}) {
+	if got = list.DropL([]int{}, 2); !reflect.DeepEqual(got, []int{}) {
 		t.Errorf("DropL(empty, 2) = %v, want []", got)
 	}
 	// Result must not alias input.
@@ -1292,18 +1292,18 @@ func TestAt(t *testing.T) {
 		t.Errorf("At(-4) = (%q, %v), want (a, true)", v, ok)
 	}
 	// Out of range → (zero, false).
-	if _, ok := list.At(s, 4); ok {
+	if _, ok = list.At(s, 4); ok {
 		t.Error("At(4) on len 4 slice should be out of range")
 	}
-	if _, ok := list.At(s, -5); ok {
+	if _, ok = list.At(s, -5); ok {
 		t.Error("At(-5) on len 4 slice should be out of range")
 	}
 	// Empty slice.
-	if _, ok := list.At([]string{}, 0); ok {
+	if _, ok = list.At([]string{}, 0); ok {
 		t.Error("At(empty, 0) should be out of range")
 	}
 	// Nil slice.
-	if _, ok := list.At[string](nil, 0); ok {
+	if _, ok = list.At[string](nil, 0); ok {
 		t.Error("At(nil, 0) should be out of range")
 	}
 }
@@ -1387,13 +1387,13 @@ func TestSampleN(t *testing.T) {
 	}
 
 	// n=0 / n<0 / empty / nil.
-	if got := list.SampleN(s, 0); !reflect.DeepEqual(got, []int{}) {
+	if got = list.SampleN(s, 0); !reflect.DeepEqual(got, []int{}) {
 		t.Errorf("SampleN(0) = %v, want []", got)
 	}
-	if got := list.SampleN(s, -1); !reflect.DeepEqual(got, []int{}) {
+	if got = list.SampleN(s, -1); !reflect.DeepEqual(got, []int{}) {
 		t.Errorf("SampleN(-1) = %v, want []", got)
 	}
-	if got := list.SampleN([]int{}, 3); !reflect.DeepEqual(got, []int{}) {
+	if got = list.SampleN([]int{}, 3); !reflect.DeepEqual(got, []int{}) {
 		t.Errorf("SampleN(empty) = %v, want []", got)
 	}
 
@@ -1454,10 +1454,10 @@ func TestShuffle_PreservesMultiset(t *testing.T) {
 		t.Error("Shuffle mutated input")
 	}
 	// Empty / nil.
-	if got := list.Shuffle([]int{}); !reflect.DeepEqual(got, []int{}) {
+	if got = list.Shuffle([]int{}); !reflect.DeepEqual(got, []int{}) {
 		t.Errorf("Shuffle(empty) = %v, want []", got)
 	}
-	if got := list.Shuffle[int](nil); !reflect.DeepEqual(got, []int{}) {
+	if got = list.Shuffle[int](nil); !reflect.DeepEqual(got, []int{}) {
 		t.Errorf("Shuffle(nil) = %v, want []", got)
 	}
 }

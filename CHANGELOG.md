@@ -7,6 +7,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.2] — 2026-12-08
+
+No change to the exported API or its behavior.
+
+### Changed
+- README rewritten in the shorter shared shape: every exported function with its real signature, grouped by category; a quick start that compiles and prints the output shown.
+- CI: the shared bold-minds workflow. Tests run on Linux, macOS and Windows with Go 1.23 (the `go.mod` floor) and the latest stable Go, with the race detector on Linux, an 80% coverage floor, golangci-lint v2, govulncheck and CodeQL. Actions are pinned to commit SHAs. The coverage badge keeps its gist.
+- Shared `.golangci.yml`, `dependabot.yml` and `scripts/validate.sh`.
+- Tests no longer shadow variables (14 govet findings); `Shuffle` carries the same documented `//nolint:gosec` as `Sample` and `SampleN`.
+
+### Fixed
+- README: `DropL` and `DropR` (added in 0.2.1) were not documented.
+- README: benchmark numbers regenerated (the old `Unique_Small` row said 408 B/op, 4 allocs; it is 576 B/op, 8 allocs), with the CPU and Go version named.
+- README: the NaN example output is `[NaN 1]`, not `[NaN 1.0]`.
+- README: the comparison with `samber/lo` listed only the set operations; `list` also has positional, sampling, reordering, sorting, zero-stripping and substitution helpers.
+- README: removed a link to a `PRINCIPLES.md` that does not exist and a hard-coded coverage percentage.
+
+### Removed
+- Editor and template leftovers (`.vscode/`, `.windsurf/`), and the GitHub admin setup script and checklist (`scripts/github-oss-setup.sh`, `.github/oss_setup.md`).
+
 ## [0.2.1] — 2026-04-05
 
 ### Added
@@ -55,7 +75,7 @@ Together these complete the positional-extraction foursome: `FirstN` / `LastN` t
 ### Added — existing set operations
 - `SymmetricDifference[T comparable](a, b []T) []T` — unique elements present in `a` or `b` but not both, i.e. `(a ∪ b) − (a ∩ b)` (from earlier unreleased work).
 
-## [0.1.0] — Initial release
+## [0.1.0] — 2026-04-05
 
 ### Added
 - `Unique[T comparable](s []T) []T` — deduplicate a slice, preserving order of first occurrence
