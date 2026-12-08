@@ -3,7 +3,7 @@
 The slice operations Go's standard library leaves out: set algebra, positional extraction, sampling, reordering, sorting, zero stripping and substitution, as plain generic functions on `[]T`.
 
 [![tests](https://github.com/bold-minds/list/actions/workflows/test.yaml/badge.svg?branch=main)](https://github.com/bold-minds/list/actions/workflows/test.yaml)
-[![coverage](https://img.shields.io/endpoint?url=https://gist.githubusercontent.com/bold-admin/dd52b54365ac3d2b99754f68a4bcb30d/raw/coverage.json)](https://github.com/bold-minds/list/actions/workflows/test.yaml)
+[![coverage](https://img.shields.io/endpoint?url=https://gist.githubusercontent.com/clairevnext/472259665c5abe046eda290dff31c31d/raw/coverage.json)](https://github.com/bold-minds/list/actions/workflows/test.yaml)
 [![Go Reference](https://pkg.go.dev/badge/github.com/bold-minds/list.svg)](https://pkg.go.dev/github.com/bold-minds/list)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
