@@ -1,6 +1,7 @@
-// Package list provides the list operations Go's stdlib leaves out —
-// set algebra, positional extraction, sampling, reordering, sorting,
-// and substitution — as plain generic functions on []T.
+// Package list provides the slice operations Go's standard library
+// leaves out: set algebra, positional extraction, sampling, reordering,
+// sorting, zero stripping and substitution, as plain generic functions
+// on []T.
 //
 // # Categories
 //
@@ -8,8 +9,8 @@
 // SymmetricDifference, Minus, Without. Treat slices as sets with
 // predictable, stable output ordering.
 //
-// Positional extraction (T any): FirstN, LastN, Between, At, First,
-// Last. Extract by index or range. Negative indexes count from the end
+// Positional extraction (T any): FirstN, LastN, DropL, DropR, Between,
+// At, First, Last. Extract by index or range. Negative indexes count from the end
 // where meaningful; out-of-range indexes clamp or return (_, false)
 // rather than panicking.
 //
