@@ -450,7 +450,7 @@ func Shuffle[T any](s []T) []T {
 		return []T{}
 	}
 	result := append([]T(nil), s...)
-	mrand.Shuffle(len(result), func(i, j int) {
+	mrand.Shuffle(len(result), func(i, j int) { //nolint:gosec // G404: documented non-crypto use
 		result[i], result[j] = result[j], result[i]
 	})
 	return result
